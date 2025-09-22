@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Mesajlaşma Tətbiqi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #chat-container {
+            width: 400px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        #messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            border-bottom: 1px solid #ccc;
+        }
+        .message {
+            margin-bottom: 10px;
+        }
+        .message span {
+            display: inline-block;
+            padding: 10px;
+            background-color: #e6e6e6;
+            border-radius: 5px;
+        }
+        #input-area {
+            display: flex;
+            padding: 10px;
+        }
+        #input-area input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        #input-area button {
+            margin-left: 10px;
+            padding: 10px 15px;
+            background-color: #28a745;
+            border: none;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        #input-area button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<div id="chat-container">
+    <div id="messages"></div>
+    <div id="input-area">
+        <input type="text" id="messageInput" placeholder="type message">
+        <button onclick="sendMessage()">SENT</button>
+    </div>
+</div>
+
+<script>
+    function sendMessage() {
+        const input = document.getElementById("messageInput");
+        const message = input.value.trim();
+        if (message !== "") {
+            const messageContainer = document.createElement("div");
+            messageContainer.className = "message";
+            messageContainer.innerHTML = `<span>${message}</span>`;
+            document.getElementById("messages").appendChild(messageContainer);
+            input.value = "";
+            input.focus();
+        }
+    }
+
+    // Enter düyməsi ilə göndərmək üçün
+    document.getElementById("messageInput").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+            sendMessage();
+        }
+    });
+</script>
+
+</body>
+</html>
